@@ -1,9 +1,9 @@
 @if (isLoading) {
-  <div class="loader">
-    <img src="/images/spinner.svg" alt="спинер" class="spinner">
-  </div>
+<div class="loader">
+  <img src="/images/spinner.svg" alt="спинер" class="spinner">
+</div>
 } @else {
-  <section class="hero-section">
+<section class="hero-section">
   <header class="main-menu">
     <div>
       <a href="" class="logo">
@@ -25,64 +25,67 @@
         <a id="nav-price" href="#">Стоимость</a>
       </li>
       <li>
-        <a id="nav-price" href="#">Блог</a>
+        <a id="nav-blog" href="#">Блог</a>
       </li>
       <li>
-        <a id="nav-price" href="#">Контакты</a>
+        <a id="nav-contacts" href="#">Контакты</a>
       </li>
     </ul>
-     <button id="consultation-btn" class="btn-consult">Консультация</button>
-   <div class="header-right">
+    <button id="consultation-btn" class="btn-consult">Консультация</button>
+    <div class="header-right">
       <div class="header-info">
         @if (showTimer) {
-          <div class="header-date">
-      {{ currentDate | date:'dd.MM.yyyy.HH.mm.ss' }}
-    </div>
+        <div class="header-date">
+          {{ currentDate | date:'dd.MM.yyyy.HH.mm.ss' }}
+        </div>
         } @else {
-          <div class="header-counter">
-      <button id="increment-count-btn" (click)="increment()">+</button>
-      <span>{{ count }}</span>
-      <button id="decrement-count-btn" (click)="decrement()">-</button>
-    </div>
+        <div class="header-counter">
+          <button id="increment-count-btn" (click)="increment()">+</button>
+          <span>{{ count }}</span>
+          <button id="decrement-count-btn" (click)="decrement()">-</button>
+        </div>
         }
-        <button id="toggle-view-button" class="header-toggle" (click)="toggleView ()">{{showTimer ? 'показать счетчик' : 'показать таймер'}}</button>
+        <button id="toggle-view-button" class="header-toggle" (click)="toggleView ()">{{showTimer ? 'показать счетчик' :
+          'показать таймер'}}</button>
       </div>
     </div>
   </header>
   <div class="header-live-input">
-      <input type="text" [(ngModel)] = "inputText" placeholder="Введите текст">
-      <span>{{ inputText }}</span>
-    </div>
+    <input type="text" [(ngModel)]="inputText" placeholder="Введите текст">
+    <span>{{ inputText }}</span>
+  </div>
   <div class="hero-content">
     <h1>НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ <br> С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ</h1>
     <div class="search-wrapper">
       <div class="search-form">
         <div class="input-group">
-        <label class="sub-text" for="location">выберите из списка</label>
-        <select id="location" [(ngModel)]="selectedLocation" class="input-field select-field">
-          <option value="" disabled selected hidden>Локация тура</option>
-          <option value="Кавказ">Кавказ</option>
-          <option value="Алтай">Алтай</option>
-          <option value="Камчатка">Камчатка</option>
-        </select>
-      </div>
-       <div class="input-group">
-        <label class="sub-text" for="date">укажите дату</label>
-        <input type="date" id="date" placeholder="Дата похода" [(ngModel)]="selectedDate" class="input-field date-field">
-       </div>
-       <div class="input-group">
-        <label class="sub-text" for="participants">выберите из списка</label>
-        <select id="participants" [(ngModel)]="selectedParticipants" class="input-field select-field">
-          <option value="" disabled selected hidden>Участники</option>
-          <option value="1">1 человек</option>
-          <option value="2-3">2-3 человека</option>
-          <option value="4+">Большая группа (4+)</option>
-        </select>
-       </div>
-       <button class="btn-search" [disabled]="!selectedLocation || !selectedDate || !selectedParticipants">Найти программу</button>
+          <label class="sub-text" for="location">выберите из списка</label>
+          <select id="location" [(ngModel)]="selectedLocation" class="input-field select-field">
+            <option value="" disabled selected hidden>Локация тура</option>
+            <option value="Кавказ">Кавказ</option>
+            <option value="Алтай">Алтай</option>
+            <option value="Камчатка">Камчатка</option>
+          </select>
         </div>
+        <div class="input-group">
+          <label class="sub-text" for="date">укажите дату</label>
+          <input type="date" id="date" placeholder="Дата похода" [(ngModel)]="selectedDate"
+            class="input-field date-field">
+        </div>
+        <div class="input-group">
+          <label class="sub-text" for="participants">выберите из списка</label>
+          <select id="participants" [(ngModel)]="selectedParticipants" class="input-field select-field">
+            <option value="" disabled selected hidden>Участники</option>
+            <option value="1">1 человек</option>
+            <option value="2-3">2-3 человека</option>
+            <option value="4+">Большая группа (4+)</option>
+          </select>
+        </div>
+        <button class="btn-search" [disabled]="!selectedLocation || !selectedDate || !selectedParticipants">Найти
+          программу</button>
       </div>
-      </div>
+    </div>
+  </div>
 </section>
 <section>
   <div class="story-card">
@@ -100,7 +103,8 @@
         штат <br> Вирджиния, взял одно из самых странных слов в Lorem Ipsum,<br>
         "consectetur"и занялся его поисками в классической латинской <br> литературе.
       </p>
-      <button id="tour-program-btn" class="tour-btn">Программа тура</button>
+      <button id="tour-program-btn" class="tour-btn"
+        (click)="messageService.addMessage('Программа не доступна', messageTypes.Warn)">Программа тура</button>
     </div>
   </div>
 </section>
@@ -117,12 +121,14 @@
           <img [src]="card.image" [alt]="card.title" class="card-image">
           <div class="card-content">
             <h3 class="card-title">{{ card.title }}</h3>
-          <p class="card-description">{{ card.description }}</p>
+            <p class="card-description">{{ card.description }}</p>
           </div>
         </div>
         }
       </div>
-      <button id="program-cost-btn" class="btn-primary">Стоимость программ</button>
+      <button id="program-cost-btn" class="btn-primary"
+        (click)="messageService.addMessage('Стоимость отправлена на почту ', messageTypes.Info)">Стоимость
+        программ</button>
     </div>
     <div class="adventures-grid">
       <img src="/images/canyon-oasis.jpg" alt="Оазис в каньоне">
@@ -131,5 +137,74 @@
       <img src="/images/mountain-valley.jpg" alt="Горная долина">
     </div>
   </div>
-</section> 
+</section>
+
+<section class="top-destinations">
+  <div class="popular-tours-header">
+    <p class="popular-tour-subtitle">по версии отдыхающих</p>
+    <h1 class="popular-tours-title">Популярные направления</h1>
+  </div>
+  <div class="travel-gallery">
+    @for (tour of destinations; track tour.title) {
+    <div class="tour-card">
+      <img [src]="'/images/' + tour.image + '.png'" [alt]="tour.title" class="tour-card-img">
+      <div class="tour-cart-rating">
+        <img src="/images/rating-star.svg" alt="звезда" class="rating-star">
+        {{ tour.rating }}
+      </div>
+      <div class="tour-card-content">
+        <div class="tour-card-info">
+          <h3 class="tour-card-title">{{ tour.title }}</h3>
+          <p class="tour-card-subtitle">{{ tour.subtitle }}</p>
+        </div>
+        <div class="tour-card-price">{{ tour.price }} $</div>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+<section class="travel-blog">
+  <button class="tour-btn" (click)="messageService.addMessage('Направления получены', messageTypes.Success)">Рейтинг
+    направлений</button>
+  <div class="travel-blog-header">
+    <div class="travel-blog-subtitle">делимся впечатлениями</div>
+    <div class="travel-blog-title">Блог о путешествиях </div>
+  </div>
+  <div class="travel-blog-grid">
+    @for (post of blogPost; track post.title; let i = $index) {
+    <div class="blog-card">
+      <img [src]="'/images/' + post.image + '.jpg'" [alt]="post.image" class="blog-card-img">
+      <div class="blog-card-content">
+        <div class="blog-card-info">
+          <h2 class="blog-card-title">{{ post.title }}</h2>
+          <p class="blog-card-text">{{ post.text }}</p>
+        </div>
+        <div class="blog-card-meta">
+          <span class="blog-data">{{ post.date }}</span>
+          <a [id]="'read-more-link-' + i" href="#" class="blog-card-link">читать статью</a>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+<div class="toast-container">
+  @for (msg of messageService.getMessages(); track msg.id) {
+  <ng-container *ngTemplateOutlet="toastTemplate; context: { $implicit: msg}"></ng-container>
+  }
+</div>
+<ng-template #toastTemplate let-msg>
+  <div class="toast" [ngClass]=" 'toast-' + msg.type">
+    <div class="toast-left">
+      <img src="/images/envelope.svg" alt="Конверт" class="envelope">
+      <div class="toast-content">
+        <span class="toast-title">{{ msg.type }}</span>
+        <span class="toast-text">{{ msg.text }}</span>
+      </div>
+    </div>
+    <button class="toast-close" (click)="messageService.closeMessage(msg.id)">
+      <img src="/images/Close.svg" alt="Закрыть" class="toast-close-icon">
+    </button>
+  </div>
+</ng-template>
 }
