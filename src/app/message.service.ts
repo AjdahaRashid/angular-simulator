@@ -6,7 +6,7 @@ import { Message, MessageType } from './message.model';
 })
 export class MessageService {
   private messages: Message[] = [];
-  private nextId = 1;
+  private nextId: number = 1;
 
   addMessage(text: string, type: MessageType): void {
     const newMessage: Message = {

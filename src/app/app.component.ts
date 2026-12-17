@@ -32,7 +32,7 @@ export class AppComponent implements OnInit, OnDestroy {
   showTimer: boolean = true;
   inputText: string = "";
   isLoading: boolean = true;
-  messageTypes = MessageType;
+  messageTypes: typeof MessageType = MessageType;
   increment(): void {
     this.count++;
   }
@@ -90,17 +90,17 @@ export class AppComponent implements OnInit, OnDestroy {
   }
   cards: Card[] = [
     {
-      image: 'guide-img',
+      image: 'guide-img-icon',
       title: 'Опытный гид',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
     },
     {
-      image: 'safety-img',
+      image: 'safety-img-icon',
       title: 'Безопасный поход',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
     },
     {
-      image: 'price-rag',
+      image: 'price-rag-icon',
       title: 'Лояльные цены',
       description: 'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.'
     }

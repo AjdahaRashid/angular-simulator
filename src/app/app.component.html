@@ -7,7 +7,7 @@
   <header class="main-menu">
     <div>
       <a href="" class="logo">
-        <img src="images/logo.svg" alt="logo">
+        <img src="images/logo-icon.svg" alt="logo">
         <span class="logo-text">{{ companyName }}</span>
       </a>
     </div>
@@ -92,7 +92,7 @@
     <div class="duo-image">
       <img class="mountains" src="/images/mountains-img.jpg" alt="Горы">
       <img class="chalet" src="/images/chalet-img.jpg" alt="Шале, домик в горах">
-      <img class="preview" src="/images/preview-img.svg" alt="плеер">
+      <img class="preview" src="/images/preview-img-icon.svg" alt="плеер">
     </div>
     <div class="info">
       <h2 class="title">о нашем походе</h2>
@@ -104,7 +104,7 @@
         "consectetur"и занялся его поисками в классической латинской <br> литературе.
       </p>
       <button id="tour-program-btn" class="tour-btn"
-        (click)="messageService.addMessage('Программа не доступна', messageTypes.Warn)">Программа тура</button>
+        (click)="messageService.addMessage('Программа не доступна', messageTypes.WARN)">Программа тура</button>
     </div>
   </div>
 </section>
@@ -127,7 +127,7 @@
         }
       </div>
       <button id="program-cost-btn" class="btn-primary"
-        (click)="messageService.addMessage('Стоимость отправлена на почту ', messageTypes.Info)">Стоимость
+        (click)="messageService.addMessage('Стоимость отправлена на почту ', messageTypes.INFO)">Стоимость
         программ</button>
     </div>
     <div class="adventures-grid">
@@ -149,7 +149,7 @@
     <div class="tour-card">
       <img [src]="'/images/' + tour.image + '.png'" [alt]="tour.title" class="tour-card-img">
       <div class="tour-cart-rating">
-        <img src="/images/rating-star.svg" alt="звезда" class="rating-star">
+        <img src="/images/rating-star-icon.svg" alt="звезда" class="rating-star">
         {{ tour.rating }}
       </div>
       <div class="tour-card-content">
@@ -164,7 +164,7 @@
   </div>
 </section>
 <section class="travel-blog">
-  <button class="tour-btn" (click)="messageService.addMessage('Направления получены', messageTypes.Success)">Рейтинг
+  <button class="tour-btn" (click)="messageService.addMessage('Направления получены', messageTypes.SUCCESS)">Рейтинг
     направлений</button>
   <div class="travel-blog-header">
     <div class="travel-blog-subtitle">делимся впечатлениями</div>
@@ -196,14 +196,14 @@
 <ng-template #toastTemplate let-msg>
   <div class="toast" [ngClass]=" 'toast-' + msg.type">
     <div class="toast-left">
-      <img src="/images/envelope.svg" alt="Конверт" class="envelope">
+      <img src="/images/envelope-icon.svg" alt="Конверт" class="envelope">
       <div class="toast-content">
         <span class="toast-title">{{ msg.type }}</span>
         <span class="toast-text">{{ msg.text }}</span>
       </div>
     </div>
     <button class="toast-close" (click)="messageService.closeMessage(msg.id)">
-      <img src="/images/Close.svg" alt="Закрыть" class="toast-close-icon">
+      <img src="/images/Close-icon.svg" alt="Закрыть" class="toast-close-icon">
     </button>
   </div>
 </ng-template>
