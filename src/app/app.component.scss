@@ -9,14 +9,14 @@
   padding: 20px 10%;
 }
 
- .logo {
+.logo {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-decoration: none;
   gap: 4px;
- }
+}
 
 .logo-text {
   font-size: 16px;
@@ -102,7 +102,7 @@
   font-weight: 500;
 }
 
-.input-field { 
+.input-field {
   width: 270px;
   height: 52px;
   box-sizing: border-box;
@@ -236,22 +236,20 @@ select.input-field {
 
 .container {
   width: 100%;
-  max-width: 1920px;
   height: 100px;
   min-height: 771px;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color:  #F3F5F4;
-  margin-top: 100px
-;
+  background-color: #F3F5F4;
+  margin-top: 100px;
 }
 
 .box {
   width: 100%;
   max-width: 580px;
   height: 591px;
-  margin-top: 180px;
+  margin-top: 18px;
   margin-bottom: 80px;
 }
 
@@ -262,10 +260,10 @@ select.input-field {
 }
 
 .card:hover {
-   transform: translateY(-4px) scale(1.02);
-   background-color: #FFFFFF;
-   border-color: #F2BE22;
-   cursor: pointer;
+  transform: translateY(-4px) scale(1.02);
+  background-color: #FFFFFF;
+  border-color: #F2BE22;
+  cursor: pointer;
 }
 
 
@@ -314,10 +312,9 @@ select.input-field {
 
 .adventures-grid {
   display: grid;
-  grid-template-columns: repeat(2,250px);
+  grid-template-columns: repeat(2, 250px);
   gap: 10px;
-  margin-top: 140px;
-  margin-left: 90px ;
+  margin-left: 90px;
 }
 
 .loader {
@@ -334,7 +331,304 @@ select.input-field {
 }
 
 @keyframes spin {
-  from {transform: rotate(0deg);}
-  to {transform: rotate(360deg);}
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
+.top-destinations {
+  width: 100%;
+  height: 100%;
+}
+
+.popular-tours-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0px;
+  margin-top: 80px;
+  margin-bottom: 50px;
+}
+
+.popular-tour-subtitle {
+  margin-bottom: -20px;
+  font-size: 24px;
+  font-weight: 400;
+  color: #F2BE22;
+}
+
+.popular-tours-title {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.travel-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tour-card {
+  position: relative;
+  width: 380px;
+  height: 500px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.tour-cart-img {
+  width: 100%;
+  height: 100%;
+}
+
+.tour-cart-rating {
+  position: absolute;
+  top: 50px;
+  right: 0px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.4);
+  width: 55px;
+  gap: 3px;
+  font-weight: 700;
+}
+
+.rating-star {
+  width: 24px;
+  height: 24px;
+}
+
+.tour-card-content {
+  position: absolute;
+  bottom: 0px;
+  color: #FDFDFD;
+  box-sizing: border-box;
+  backdrop-filter: blur(2px);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 18%;
+}
+
+.tour-card-price {
+  background: rgba(225, 225, 225, 0.3);
+  padding: 10px 27px;
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+.tour-card-info {
+  margin-left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tour-card-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 0px;
+  margin-bottom: 2px;
+}
+
+.tour-card-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+
+.travel-blog {
+  width: 1550px;
+  height: 1036px;
+  background: #F3F5F4;
+  padding-top: 27px;
+  margin-top: 23px;
+}
+
+.tour-btn {
+  width: 244px;
+  height: 52px;
+  border-radius: 4px;
+  display: block;
+  text-align: center;
+  margin: 0 auto 180px auto;
+}
+
+.travel-blog-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.travel-blog-subtitle {
+  margin-bottom: 8px;
+  color: #F2BE22;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.travel-blog-title {
+  font-size: 32px;
+  font-weight: 800;
+
+}
+
+.travel-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin: 0 auto;
+  padding: 0 175px;
+  width: 580px;
+  height: 312px;
+  justify-content: center;
+
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: row;
+  background: #FDFDFD;
+  border-radius: 10px;
+  gap: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  height: 312px;
+  padding: 16px;
+  box-sizing: border-box;
+
+}
+
+.blog-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.blog-card-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 12px;
+  overflow: hidden;
+  flex-shrink: 1;
+}
+
+.blog-card-img {
+  width: 230px;
+  height: 280px;
+  border-radius: 6px;
+  object-fit: cover;
+  align-self: center;
+}
+
+.blog-card-title {
+  font-weight: 700;
+  font-style: Bold;
+  line-height: 32px;
+  font-size: 24px;
+  margin: 0px;
+  line-height: 1.1;
+  margin-top: 20px;
+}
+
+.blog-card-text {
+  font-weight: 400;
+  line-height: 20px;
+  font-size: 14px;
+  width: 294px;
+  height: 116px;
+}
+
+.blog-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-top: 25px;
+  padding-right: 50px;
+  margin-top: auto;
+  margin-bottom: 15px;
+}
+
+.blog-card-link {
+  padding-right: 12px;
+  text-decoration: none;
+  color: #1A3E3E;
+}
+
+.toast-container {
+  position: fixed;
+  top: 30px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.toast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 320px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background-color: #1A1E29;
+  color: white;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, )
+}
+
+.toast-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toast-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toast-title {
+  font-weight: bold;
+  text-transform: capitalize;
+  font-size: 16px;
+}
+
+.toast-text {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.toast-close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.envelope {
+  width: 40px;
+  height: 40px;
+}
