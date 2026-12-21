@@ -8,7 +8,7 @@ export class LocalStorageService {
     localStorage.setItem(key, JSON.stringify(volue));
   }
   getItem<T>(key: string): T | null {
-    const saved = localStorage.getItem(key);
+    const saved: string | null = localStorage.getItem(key);
     if(!saved) {
       return null;
     }
