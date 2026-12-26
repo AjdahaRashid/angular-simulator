@@ -1,9 +1,4 @@
-export enum MessageType {
-  SUCCESS = 'success',
-  INFO = 'info',
-  WARN = 'warn',
-  ERROR = 'error'
-}
+import { MessageType } from "./message-type.enum";
 
 export interface Message {
   id: number;

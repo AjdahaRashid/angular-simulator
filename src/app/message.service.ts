@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Message, MessageType } from './message.model';
+import { MessageType } from './message-type.enum';
+import { Message } from './message.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +17,7 @@ export class MessageService {
     };
     this.nextId = this.nextId++;
 
-    this.messages.unshift(newMessage);
+    this.messages = [newMessage, ...this.messages];
 
     setTimeout(() => {
       this.closeMessage(newMessage.id);

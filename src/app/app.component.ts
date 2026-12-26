@@ -5,7 +5,7 @@ import { Color } from './enums/Color';
 import { Collection } from './collection';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { MessageService } from './message.service';
-import { MessageType } from './message.model';
+import { MessageType } from './message-type.enum';
 import { CommonModule } from '@angular/common';
 import { LocalStorageService } from './local-storage.service';
 

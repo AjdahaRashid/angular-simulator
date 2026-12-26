@@ -81,7 +81,7 @@
             <option value="4+">Большая группа (4+)</option>
           </select>
         </div>
-        <button class="btn-search" [disabled]="!selectedLocation || !selectedDate || !selectedParticipants">Найти
+        <button id="search-tour-button" class="btn-search" [disabled]="!selectedLocation || !selectedDate || !selectedParticipants">Найти
           программу</button>
       </div>
     </div>
@@ -164,7 +164,7 @@
   </div>
 </section>
 <section class="travel-blog">
-  <button class="tour-btn" (click)="messageService.addMessage('Направления получены', messageTypes.SUCCESS)">Рейтинг
+  <button id="destinations-rating-button" class="tour-btn" (click)="messageService.addMessage('Направления получены', messageTypes.SUCCESS)">Рейтинг
     направлений</button>
   <div class="travel-blog-header">
     <div class="travel-blog-subtitle">делимся впечатлениями</div>
@@ -202,7 +202,7 @@
         <span class="toast-text">{{ msg.text }}</span>
       </div>
     </div>
-    <button class="toast-close" (click)="messageService.closeMessage(msg.id)">
+    <button [id]="'toast-close-button-' + msg.id" class="toast-close" (click)="messageService.closeMessage(msg.id)">
       <img src="/images/Close-icon.svg" alt="Закрыть" class="toast-close-icon">
     </button>
   </div>
